@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="CURRENT TRENDS - Trung tâm theo dõi xu hướng đa lĩnh vực">
+<link rel="manifest" href="manifest.webmanifest">
+<title>CURRENT TRENDS</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#263650;--text:#edf3ff;--muted:#9babc4;--accent:#67e8c1;--blue:#82aaff;--orange:#ffbf69}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c30,#09111e 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:22px 18px 15px;max-width:900px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;letter-spacing:2.5px;color:var(--accent);font-weight:800}.status{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 10px}.hero{padding:19px 0 12px}.hero h1{font-size:clamp(27px,7vw,38px);line-height:1.08;margin:0 0 8px;letter-spacing:-1px}.hero p{color:var(--muted);margin:0;line-height:1.5}
+main{max-width:900px;margin:auto;padding:0 16px 95px}.toolbar{display:flex;gap:9px;margin:13px 0 17px}.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--text);font-size:14px;outline:none}.search:focus{border-color:var(--accent)}button,.select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;font:inherit}
+h2{font-size:17px;margin:22px 0 11px}.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}.chip{white-space:nowrap;font-size:12px;padding:9px 12px;border-radius:22px;color:var(--muted)}.chip.active{background:var(--accent);border-color:var(--accent);color:#062019;font-weight:750}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:13px;border-radius:15px}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.source{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.source strong{display:block;font-size:13px;margin:5px 0}.source small{color:var(--muted);font-size:10px;line-height:1.35}.source .emoji{font-size:21px}
+.list{display:grid;gap:10px}.trend{background:linear-gradient(120deg,#16243a,#111b2c);border:1px solid var(--line);border-radius:16px;padding:14px}.trendtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.trend h3{font-size:15px;margin:0 0 6px}.tag{font-size:10px;color:var(--accent);background:#12372f;padding:5px 8px;border-radius:20px;white-space:nowrap}.trend p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}.trendfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}.trendfoot small{font-size:10px;color:var(--muted)}.actions{display:flex;gap:7px}.mini{padding:7px 10px;font-size:11px;border-radius:9px}.star{color:var(--orange)}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 2px}.empty{padding:24px;text-align:center;color:var(--muted);background:var(--panel);border-radius:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0c1524ed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}nav .navinner{display:flex;max-width:600px;width:100%;justify-content:space-around}nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:7px 13px}nav button.active{color:var(--accent)}nav span{display:block;font-size:18px;margin-bottom:2px}
+footer{text-align:center;color:#71819b;font-size:10px;padding:18px}
+@media(min-width:650px){.list{grid-template-columns:1fr 1fr}.trend{min-height:150px}.sources{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">◈ CURRENT TRENDS</div><div class="status" id="clock">Đang khởi động…</div></div>
+ <div class="hero"><h1>Nắm bắt xu hướng.<br><span style="color:var(--accent)">Đón đầu cơ hội.</span></h1><p>Trung tâm khám phá xu hướng đa lĩnh vực tại Việt Nam và thế giới.</p></div>
+</header>
+<main>
+ <div class="stats">
+  <div class="stat"><b id="count">08</b><span>Chủ đề mẫu</span></div>
+  <div class="stat"><b>06</b><span>Lĩnh vực theo dõi</span></div>
+  <div class="stat"><b>24/7</b><span>Truy cập nguồn ngoài</span></div>
+ </div>
+ <h2>Khám phá theo lĩnh vực</h2>
+ <div class="chips" id="chips"></div>
+ <div class="toolbar"><input class="search" id="search" placeholder="Tìm chủ đề, từ khóa…" aria-label="Tìm xu hướng"><button id="savedOnly" title="Chỉ xem đã lưu">☆ Đã lưu</button></div>
+ <h2 id="listTitle">Chủ đề gợi ý</h2>
+ <div class="list" id="trends"></div>
+ <h2>Nguồn xu hướng trực tuyến</h2>
+ <div class="sources">
+  <a class="source" href="https://trends.google.com/trending?geo=VN" target="_blank" rel="noopener"><div class="emoji">📈</div><strong>Google Trends</strong><small>Tìm kiếm đang tăng tại Việt Nam</small></a>
+  <a class="source" href="https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en" target="_blank" rel="noopener"><div class="emoji">🎵</div><strong>TikTok Trends</strong><small>Hashtag và nội dung phổ biến</small></a>
+  <a class="source" href="https://charts.youtube.com/" target="_blank" rel="noopener"><div class="emoji">▶️</div><strong>YouTube Charts</strong><small>Bảng xếp hạng video và âm nhạc</small></a>
+ </div>
+ <p class="note">Lưu ý: Các thẻ chủ đề bên dưới là dữ liệu minh họa để thử giao diện, không phải bảng xếp hạng trực tiếp. Số liệu tăng trưởng chưa được kết nối và không được xem là khuyến nghị đầu tư. Dùng các nguồn chính thức phía trên để kiểm tra dữ liệu mới nhất.</p>
+ <footer>CURRENT TRENDS · Phiên bản thử nghiệm 1.0 · Dữ liệu mẫu được ghi nhãn minh bạch</footer>
+</main>
+<nav><div class="navinner">
+ <button class="active" data-tab="all"><span>⌂</span>Tổng quan</button>
+ <button data-tab="business"><span>▥</span>Kinh doanh</button>
+ <button data-tab="social"><span>◎</span>Mạng xã hội</button>
+ <button data-tab="saved"><span>☆</span>Đã lưu</button>
+</div></nav>
+<script>
+const categories=[
+ ["all","Tất cả"],["business","Kinh doanh"],["social","Mạng xã hội"],["finance","Tài chính"],["tech","AI & Công nghệ"],["product","Sản phẩm"],["world","Thế giới"]
+];
+const data=[
+ {id:1,title:"Trợ lý AI và tự động hóa công việc",cat:"tech",desc:"Chủ đề khám phá: ứng dụng AI để soạn thảo, phân tích dữ liệu và tự động hóa quy trình.",source:"Google Trends",url:"https://trends.google.com/trends/explore?geo=VN&q=AI"},
+ {id:2,title:"Video ngắn và nội dung sáng tạo",cat:"social",desc:"Theo dõi định dạng video ngắn, cách kể chuyện và hashtag theo từng thị trường.",source:"TikTok Creative Center",url:"https://ads.tiktok.com/creative/creativecenter/"},
+ {id:3,title:"Thương mại điện tử và bán hàng đa kênh",cat:"business",desc:"Khám phá hành vi mua sắm, livestream, social commerce và trải nghiệm khách hàng.",source:"Google Trends",url:"https://trends.google.com/trends/explore?geo=VN&q=th%C6%B0%C6%A1ng%20m%E1%BA%A1i%20%C4%91i%E1%BB%87n%20t%E1%BB%AD"},
+ {id:4,title:"Thanh toán số và ví điện tử",cat:"finance",desc:"Tìm hiểu thanh toán không tiền mặt, ngân hàng số và các dịch vụ fintech.",source:"Google Trends",url:"https://trends.google.com/trends/explore?geo=VN&q=thanh%20to%C3%A1n%20s%E1%BB%91"},
+ {id:5,title:"Thiết bị đeo và công nghệ sức khỏe",cat:"product",desc:"Theo dõi nhóm đồng hồ thông minh, thiết bị theo dõi vận động và chăm sóc cá nhân.",source:"Google Trends",url:"https://trends.google.com/trends/explore?geo=VN&q=smartwatch"},
+ {id:6,title:"Du lịch trải nghiệm trong nước",cat:"world",desc:"Khám phá nhu cầu du lịch địa phương, nghỉ dưỡng và trải nghiệm theo mùa.",source:"Google Trends",url:"https://trends.google.com/trends/explore?geo=VN&q=du%20l%E1%BB%8Bch"},
+ {id:7,title:"Nội dung giáo dục trực tuyến",cat:"social",desc:"Theo dõi khóa học ngắn, nội dung hướng dẫn và hình thức học qua video.",source:"YouTube Charts",url:"https://charts.youtube.com/"},
+ {id:8,title:"Năng lượng sạch và tiết kiệm điện",cat:"business",desc:"Chủ đề nghiên cứu về điện mặt trời, lưu trữ năng lượng và hiệu quả sử dụng điện.",source:"Google Trends",url:"https://trends.google.com/trends/explore?geo=VN&q=n%C4%83ng%20l%C6%B0%E1%BB%A3ng%20s%E1%BA%A1ch"}
+];
+const labels={business:"Kinh doanh",social:"Mạng xã hội",finance:"Tài chính",tech:"AI & Công nghệ",product:"Sản phẩm",world:"Thế giới"};
+let category="all",saved=JSON.parse(localStorage.getItem("ct_saved")||"[]"),onlySaved=false;
+const chips=document.getElementById("chips"),list=document.getElementById("trends");
+function renderChips(){chips.innerHTML=categories.map(([id,name])=>`<button class="chip ${category===id?"active":""}" data-cat="${id}">${name}</button>`).join("");chips.querySelectorAll("button").forEach(b=>b.onclick=()=>{category=b.dataset.cat;render()})}
+function render(){
+ renderChips();let q=document.getElementById("search").value.trim().toLowerCase();
+ let rows=data.filter(x=>(category==="all"||x.cat===category)&&(!onlySaved||saved.includes(x.id))&&(!q||(x.title+" "+x.desc+" "+labels[x.cat]).toLowerCase().includes(q)));
+ document.getElementById("listTitle").textContent=onlySaved?"Xu hướng đã lưu":category==="all"?"Chủ đề gợi ý":labels[category];
+ document.getElementById("count").textContent=String(rows.length).padStart(2,"0");
+ list.innerHTML=rows.length?rows.map(x=>`<article class="trend"><div class="trendtop"><div><h3>${x.title}</h3><p>${x.desc}</p></div><span class="tag">${labels[x.cat]}</span></div><div class="trendfoot"><small>Chủ đề tham khảo · ${x.source}</small><div class="actions"><button class="mini star" data-save="${x.id}">${saved.includes(x.id)?"★":"☆"}</button><button class="mini" data-open="${x.id}">Khám phá ↗</button></div></div></article>`).join(""):`<div class="empty">Chưa có chủ đề phù hợp. Hãy đổi bộ lọc hoặc lưu một chủ đề.</div>`;
+ list.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{let id=+b.dataset.save;saved=saved.includes(id)?saved.filter(v=>v!==id):[...saved,id];localStorage.setItem("ct_saved",JSON.stringify(saved));render()});
+ list.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{let x=data.find(v=>v.id===+b.dataset.open);window.open(x.url,"_blank","noopener")});
+ document.getElementById("savedOnly").textContent=onlySaved?"✓ Đang xem đã lưu":"☆ Đã lưu";
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("savedOnly").onclick=()=>{onlySaved=!onlySaved;category="all";render()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");onlySaved=b.dataset.tab==="saved";category=b.dataset.tab==="business"?"business":b.dataset.tab==="social"?"social":"all";render()});
+function tick(){document.getElementById("clock").textContent=new Intl.DateTimeFormat("vi-VN",{dateStyle:"medium",timeStyle:"short"}).format(new Date())}
+tick();setInterval(tick,30000);render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
